@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Sheet1 List</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+</head>
+<body class="p-4">
+  <div class="container">
+    <h2>Sheet1 Data</h2>
+    <div th:if="${message}" class="alert alert-info" th:text="${message}"></div>
+    <a class="btn btn-secondary mb-3" href="/sheet1">Upload another file</a>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-sm">
+        <thead class="table-light">
+          <tr>
+            <th>Id</th>
+            <th>blr_id</th>
+            <th>blr_name</th>
+            <th>blr_alias_name</th>
+            <th>blr_category_name</th>
+            <th>biller_SubCategory</th>
+            <th>blr_mode</th>
+            <th>blr_accepts_adhoc</th>
+            <th>blr_ownership</th>
+            <th>blr_coverage</th>
+            <th>blr_payment_modes</th>
+            <th>blr_payment_channels</th>
+            <th>blr_effctv_from</th>
+            <th>blr_effctv_to</th>
+            <th>blr_customer_params</th>
+            <th>blr_response_params</th>
+            <th>blr_additional_info</th>
+            <th>blr_additional_info_payment</th>
+            <th>entity_status</th>
+            <th>blr_pmt_amt_exactness</th>
+            <th>fetch_requirement</th>
+            <th>support_validation_api</th>
+            <th>blr_description</th>
+            <th>enable_reversal_elimination</th>
+            <th>support_402_api_flag</th>
+            <th>blr_timeout</th>
+            <th>blr_payment_modes_402</th>
+            <th>blr_payment_channels_402</th>
+            <th>blr_cust_param_group</th>
+            <th>plan_mdm_requirement</th>
+            <th>blr_plan_additional_info</th>
+            <th>blr_plan_response_params</th>
+            <th>blr_Response_Type</th>
+            <th>Upms_Enabled</th>
+            <th>Upms_BillerParams</th>
+            <th>Clickpay_Enabled</th>
+            <th>Clickpay_value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="s1 : ${sheet1dbs}">
+            <td th:text="${s1.id}"></td>
+            <td th:text="${s1.blr_id}"></td>
+            <td th:text="${s1.blr_name}"></td>
+            <td th:text="${s1.blr_alias_name}"></td>
+            <td th:text="${s1.blr_category_name}"></td>
+            <td th:text="${s1.biller_SubCategory}"></td>
+            <td th:text="${s1.blr_mode}"></td>
+            <td th:text="${s1.blr_accepts_adhoc}"></td>
+            <td th:text="${s1.blr_ownership}"></td>
+            <td th:text="${s1.blr_coverage}"></td>
+            <!-- <td th:text="${s1.blr_payment_modes}"></td>  
+			
+			<td>
+			    <ul>
+			      <li th:each="pm : ${s1.paymentModes}">
+			        <span th:text="${pm.paymentMode}"></span>
+			        (Min: <span th:text="${pm.minLimit}"></span>,
+			         Max: <span th:text="${pm.maxLimit}"></span>)
+			      </li>
+			    </ul>
+			  </td>  
+			
+          <!--   <td th:text="${s1.blr_payment_channels}"></td> -->
+		  
+	<!--  	<td>
+		    <ul>
+		      <li th:each="pm : ${s1.blrpaymentChannels}">
+		        <span th:text="${pm.paymentChannel}"></span>
+		        (Min: <span th:text="${pm.minLimit}"></span>,
+		         Max: <span th:text="${pm.maxLimit}"></span>)
+		      </li>
+		    </ul>
+		 </td>  --> 
+		  
+            <td th:text="${s1.blr_effctv_from}"></td>
+            <td th:text="${s1.blr_effctv_to}"></td>
+           <!-- <td th:text="${s1.blr_customer_params}"></td> -->
+		   
+		<!--    <td>
+	         <ul>
+	           <li th:each="custparam : ${s1.blrcustomerParams}">
+	             <strong th:text="${custparam.paramName}"></strong>
+	             (Type: <span th:text="${custparam.dataType}"></span>,
+	              MinLen: <span th:text="${custparam.minLength}"></span>,
+	              MaxLen: <span th:text="${custparam.maxLength}"></span>,
+	              Optional: <span th:text="${custparam.optional}"></span>,
+	              Unique: <span th:text="${custparam.unique}"></span>)
+	           </li>
+	         </ul>
+	       </td>  -->
+		   
+           <!--  <td th:text="${s1.blr_response_params}"></td> -->
+		   
+		 <!--   <td>
+		     <ul>
+		        Loop over Params 
+		       <li th:each="resp : ${s1.blrResponseParams}">
+		         <strong th:text="${resp.paramName}"></strong>
+		         (Type: <span th:text="${resp.dataType}"></span>,
+		          Optional: <span th:text="${resp.optional}"></span>,
+		          MinLen: <span th:text="${resp.minLength}"></span>,
+		          MaxLen: <span th:text="${resp.maxLength}"></span>,
+		          MinVal: <span th:text="${resp.minValue}"></span>,
+		          MaxVal: <span th:text="${resp.maxValue}"></span>,
+		          Visibility: <span th:text="${resp.visibility}"></span>,
+		          Unique: <span th:text="${resp.uniqueParam}"></span>)
+		       </li>
+		     </ul>
+
+		     <hr/>
+
+		     <ul>
+		       <!-- Loop over Amount Options 
+		       <li th:each="ao : ${s1.responseAmountOptions}">
+		         <span th:text="${ao.amountBreakupSet}"></span>
+		       </li>
+		     </ul>
+		   </td>  -->
+
+		   
+          <!--   <td th:text="${s1.blr_additional_info}"></td> -->
+		  
+	<!-- 	  <td>
+		    <ul>
+		      <li th:each="info : ${s1.blrAdditionalInfos}">
+		        <strong th:text="${info.paramName}"></strong>
+		        (Value: <span th:text="${info.paramValue}"></span>,
+		         Type: <span th:text="${info.dataType}"></span>,
+		         Optional: <span th:text="${info.optional}"></span>)
+		      </li>
+		    </ul>
+		  </td> -->
+		  
+         <!--   <td th:text="${s1.blr_additional_info_payment}"></td>  -->
+            <td th:text="${s1.entity_status}"></td>
+            <td th:text="${s1.blr_pmt_amt_exactness}"></td>
+            <td th:text="${s1.fetch_requirement}"></td>
+            <td th:text="${s1.support_validation_api}"></td>
+            <td th:text="${s1.blr_description}"></td>
+            <td th:text="${s1.enable_reversal_elimination}"></td>
+            <td th:text="${s1.support_402_api_flag}"></td>
+            <td th:text="${s1.blr_timeout}"></td>
+          <!-- <td th:text="${s1.blr_payment_modes_402}"></td> -->
+          <!--  <td th:text="${s1.blr_payment_channels_402}"></td> --> 
+           <!--  <td th:text="${s1.blr_cust_param_group}"></td> -->
+            <td th:text="${s1.plan_mdm_requirement}"></td>
+           <!--  <td th:text="${s1.blr_plan_additional_info}"></td> -->
+           <!-- <td th:text="${s1.blr_plan_response_params}"></td> --> 
+            <td th:text="${s1.blr_Response_Type}"></td>
+            <td th:text="${s1.Upms_Enabled}"></td>
+           <!--  <td th:text="${s1.Upms_BillerParams}"></td> -->
+            <td th:text="${s1.Clickpay_Enabled}"></td>
+            <td th:text="${s1.Clickpay_value}"></td>
+			
+          </tr>
+          <tr th:if="${#lists.isEmpty(sheet1dbs)}">
+            <td colspan="38" class="text-center">No records</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
